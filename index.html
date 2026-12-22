@@ -20,15 +20,16 @@ html body>.mast .product-mark{color:var(--ember)}.product-mark svg{height:1cap}.
 .ember-field{margin:0;align-self:center;justify-self:stretch;width:100%;overflow:visible}
 .ember-field svg{max-width:none;margin:0;overflow:visible}
 .ember-field::before{inset:2%;opacity:.51;filter:blur(16px);animation:ember-atmosphere 7s ease-in-out infinite}
-.ember-point{transform-box:view-box;transform-origin:center;animation:ember-orbit 58s linear infinite}
+.ember-point{transform:none;animation:none}
 .ember-point circle{animation:ember-twinkle 7s ease-in-out infinite;animation-delay:var(--spark-delay,0s)}
-.ember-rays{opacity:.25;transform-box:view-box;transform-origin:center;animation:ember-orbit 58s linear infinite}
-.ember-wave{transform-box:view-box;transform-origin:center;animation:ember-ripple 7s cubic-bezier(.18,.6,.38,1) infinite;animation-delay:var(--wave-delay,0s)}
-.ember-core{animation:ember-breathe 3.6s ease-in-out infinite}
+.ember-rays{opacity:.25;transform:none;animation:ember-ray-breathe 7s ease-in-out infinite}
+.ember-wave{transform:none;animation:ember-ripple 7s cubic-bezier(.18,.6,.38,1) infinite;animation-delay:var(--wave-delay,0s)}
+.ember-core{transform:none;animation:ember-core-brightness 3.6s ease-in-out infinite}
 .ember-caption{bottom:-.65rem;right:5%;color:#b47c65}
 @keyframes ember-twinkle{0%,100%{opacity:calc(var(--spark,.2)*.65)}44%{opacity:min(1,calc(var(--spark,.2)*2.1))}76%{opacity:calc(var(--spark,.2)*1.05)}}
-@keyframes ember-orbit{to{transform:rotate(360deg)}}
-@keyframes ember-ripple{0%{opacity:.45;transform:scale(.16)}68%{opacity:.16}100%{opacity:0;transform:scale(1.19)}}
+@keyframes ember-ray-breathe{0%,100%{opacity:.2}50%{opacity:.38}}
+@keyframes ember-core-brightness{0%,100%{opacity:.66}50%{opacity:1}}
+@keyframes ember-ripple{0%{opacity:.45;r:28px}68%{opacity:.16}100%{opacity:0;r:178px}}
 @keyframes ember-atmosphere{0%,100%{opacity:.29}50%{opacity:.63}}
 @media(max-width:48rem){.ember-field{width:min(100%,19rem);justify-self:center}.ember-caption{bottom:-.5rem}}
 @media(prefers-reduced-motion:reduce){.ember-field::before,.ember-point,.ember-point circle,.ember-rays,.ember-wave,.ember-core{animation:none!important}.ember-wave{opacity:0}.ember-field::before{opacity:.46}}
